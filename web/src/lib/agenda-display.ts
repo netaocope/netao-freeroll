@@ -1,4 +1,5 @@
 import type { FreerollTournament, PokerRoom } from "./types";
+import { BASE_PATH } from "./site";
 import {
   formatBrWeekday,
   formatBrDate,
@@ -6,22 +7,23 @@ import {
 } from "./timezone";
 
 export const ROOM_BANNERS: Partial<Record<PokerRoom, string>> = {
-  GGPoker: "/rooms/banners/ggpoker.png",
-  ACR: "/rooms/banners/acr.webp",
-  WPT: "/rooms/banners/wpt.webp",
-  PokerStars: "/rooms/banners/pokerstars.webp",
-  "888poker": "/rooms/banners/888poker.webp",
-  PartyPoker: "/rooms/banners/partypoker.webp",
-  CoinPoker: "/rooms/banners/coinpoker.webp",
-  KKPoker: "/rooms/banners/kkpoker.jpg",
-  PokerKing: "/rooms/banners/pokerking.png",
-  BetOnline: "/rooms/banners/betonline.png",
-  ChampionPoker: "/rooms/banners/championpoker.png",
-  RedStar: "/rooms/banners/redstar.png",
-  Suprema: "/rooms/banners/suprema.png",
-  JackPoker: "/rooms/banners/jackpoker.jpg",
-  Ignition: "/rooms/banners/ignition.webp",
-  YaPoker: "/rooms/banners/yapoker.webp",
+  GGPoker: `${BASE_PATH}/rooms/banners/ggpoker.png`,
+  ACR: `${BASE_PATH}/rooms/banners/acr.webp`,
+  WPT: `${BASE_PATH}/rooms/banners/wpt.webp`,
+  PokerStars: `${BASE_PATH}/rooms/banners/pokerstars.webp`,
+  "888poker": `${BASE_PATH}/rooms/banners/888poker.webp`,
+  PartyPoker: `${BASE_PATH}/rooms/banners/partypoker.webp`,
+  CoinPoker: `${BASE_PATH}/rooms/banners/coinpoker.webp`,
+  KKPoker: `${BASE_PATH}/rooms/banners/kkpoker.jpg`,
+  PokerKing: `${BASE_PATH}/rooms/banners/pokerking.png`,
+  BetOnline: `${BASE_PATH}/rooms/banners/betonline.png`,
+  ChampionPoker: `${BASE_PATH}/rooms/banners/championpoker.png`,
+  RedStar: `${BASE_PATH}/rooms/banners/redstar.png`,
+  Suprema: `${BASE_PATH}/rooms/banners/suprema.png`,
+  JackPoker: `${BASE_PATH}/rooms/banners/jackpoker.jpg`,
+  Ignition: `${BASE_PATH}/rooms/banners/ignition.webp`,
+  YaPoker: `${BASE_PATH}/rooms/banners/yapoker.webp`,
+  PPPoker: `${BASE_PATH}/rooms/banners/pppoker.svg`,
 };
 
 export function getStartDisplay({ startAt, scheduleDate }: Pick<FreerollTournament, "startAt" | "scheduleDate">) {

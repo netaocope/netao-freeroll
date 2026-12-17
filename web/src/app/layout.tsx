@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   icons: {
     icon: `${BASE_PATH}/favicon.svg`,
     shortcut: `${BASE_PATH}/favicon.svg`,
-    apple: "/icons/icon-192.png",
+    apple: `${BASE_PATH}/icons/icon-192.png`,
     other: [
       { rel: "icon", type: "image/png", sizes: "192x192", url: `${BASE_PATH}/icons/icon-192.png` },
       { rel: "icon", type: "image/png", sizes: "512x512", url: `${BASE_PATH}/icons/icon-512.png` },

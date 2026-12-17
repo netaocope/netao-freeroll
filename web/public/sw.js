@@ -1,8 +1,8 @@
 // Service Worker for PWA - Netão Freeroll
-const BASE_PATH = "/netao-freeroll";
-const CACHE_NAME = "freeroll-v2";
-const STATIC_CACHE = "freeroll-static-v2";
-const DYNAMIC_CACHE = "freeroll-dynamic-v2";
+const BASE_PATH = self.location.hostname === "senhasfreeroll.com" ? "" : "/netao-freeroll";
+const CACHE_NAME = "freeroll-v3";
+const STATIC_CACHE = "freeroll-static-v3";
+const DYNAMIC_CACHE = "freeroll-dynamic-v3";
 
 // Assets to precache on install
 const PRECACHE_URLS = [

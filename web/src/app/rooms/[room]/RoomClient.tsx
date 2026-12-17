@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { isPublicTournament, selectAgenda, type DateFilter, type EntryFilter } from "@/lib/agenda";
 import { ROOM_BANNERS as roomBanners, getStartDisplay } from "@/lib/agenda-display";
 import { AgendaFilters } from "@/app/agenda-filters";
+import RoomBanner from "@/components/RoomBanner";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import {
   getPasswordAvailabilityInfo,
@@ -12,7 +12,7 @@ import {
 } from "@/lib/tournament-status";
 import type { FreerollTournament, PokerRoom } from "@/lib/types";
 import { translate, type Lang } from "@/lib/i18n";
-import { BASE_PATH } from "@/lib/site";
+import { BASE_PATH, TELEGRAM_URL } from "@/lib/site";
 
 const LANG_LABELS: Record<Lang, string> = {
   pt: "Português",
@@ -116,6 +116,7 @@ export default function RoomClient({ room, initialTournaments, initialLoaded }: 
   const [langOpen, setLangOpen] = useState(false);
   const [statusFilter, setStatusFilter] = useState<DateFilter>("all");
   const [passwordFilter, setPasswordFilter] = useState<EntryFilter | null>(null);
+  const [telegramCopied, setTelegramCopied] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
   const t = (key: string) => translate(lang, key);
 
@@ -325,20 +326,7 @@ export default function RoomClient({ room, initialTournaments, initialLoaded }: 
                   className={`tournament-card tournament-${roomClass} tournament-status-${statusInfo.status}`}
                   key={tournament.id}
                 >
-                  <div className={`card-banner${roomBanners[tournament.room] ? "" : " card-banner-fallback"}`}>
-                    {roomBanners[tournament.room] ? (
-                      <Image
-                        className="card-banner-image"
-                        src={roomBanners[tournament.room] as string}
-                        alt={roomLabels[tournament.room]}
-                        width={900}
-                        height={340}
-                        priority={false}
-                      />
-                    ) : (
-                      <span className="card-banner-room-name">{roomLabels[tournament.room]}</span>
-                    )}
-                  </div>
+                  <RoomBanner src={roomBanners[tournament.room]} roomName={roomLabels[tournament.room]} />
 
                   <div className="card-body">
                     {statusInfo.status !== "upcoming" && (
@@ -395,17 +383,56 @@ export default function RoomClient({ room, initialTournaments, initialLoaded }: 
         )}
       </section>
 
+      <section className="support-section" aria-labelledby="support-title">
+        <div className="support-copy">
+          <p className="eyebrow">Contato</p>
+          <h2 id="support-title">Telegram</h2>
+          <p>Entre em contato pelo Telegram.</p>
+        </div>
+        <div className="support-actions">
+          <a
+            className="support-action support-action-primary"
+            href={TELEGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Entrar em contato pelo Telegram"
+          >
+            <span>Entre em contato pelo Telegram</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            className="support-action"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText("@netocopenhagen");
+                setTelegramCopied(true);
+                window.setTimeout(() => setTelegramCopied(false), 1500);
+              } catch {
+                const textArea = document.createElement("textarea");
+                textArea.value = "@netocopenhagen";
+                textArea.style.position = "fixed";
+                textArea.style.opacity = "0";
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                setTelegramCopied(true);
+                window.setTimeout(() => setTelegramCopied(false), 1500);
+              }
+            }}
+          >
+            <span>@netocopenhagen</span>
+            <span aria-hidden="true">{telegramCopied ? "Copiado" : "Copiar"}</span>
+          </button>
+        </div>
+      </section>
+
       <footer className="page-footer">
         {t("footerDisclaimer")}
         <span className="developer-credit">
-          {t("developedBy")} <strong>Alfredo Gomes Pereira de Oliveira</strong> — 📧 alfredogpdo@gmail.com
-          <a
-            href="https://wa.me/5531975038835"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t("whatsapp")} +55 (31) 97503-8835
-          </a>
+          Desenvolvido por <strong>Alfredo Gomes Pereira de Oliveira</strong> —{" "}
+          <a href="mailto:alfredogpdo@gmail.com">alfredogpdo@gmail.com</a>
         </span>
       </footer>
     </main>

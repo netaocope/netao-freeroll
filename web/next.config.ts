@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
+const isCustomDomain =
+  process.env.NEXT_PUBLIC_SITE_URL?.includes("senhasfreeroll.com") === true;
+const basePath = isCustomDomain ? "" : "/netao-freeroll";
+
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/netao-freeroll",
-  assetPrefix: "/netao-freeroll",
+  basePath,
+  assetPrefix: basePath,
   trailingSlash: true,
   images: {
     unoptimized: true,

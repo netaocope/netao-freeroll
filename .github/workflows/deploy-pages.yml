@@ -39,6 +39,8 @@ jobs:
         run: npm ci --include=dev
 
       - name: Collect public tournament data
+        env:
+          NEXT_PUBLIC_SITE_URL: https://senhasfreeroll.com
         run: npm run collect:tournaments
 
       - name: Typecheck
@@ -49,7 +51,7 @@ jobs:
 
       - name: Build static site
         env:
-          NEXT_PUBLIC_SITE_URL: https://netaocope.github.io/netao-freeroll/
+          NEXT_PUBLIC_SITE_URL: https://senhasfreeroll.com
         run: npm run build
 
       - name: Upload Pages artifact
@@ -63,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: https://netaocope.github.io/netao-freeroll/
+      url: https://senhasfreeroll.com/
     steps:
       - name: Deploy
         uses: actions/deploy-pages@v4
