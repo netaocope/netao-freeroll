@@ -1,6 +1,6 @@
 export const BRAND = {
-  name: "Netão Freeroll",
-  shortName: "Netão Freeroll",
+  name: "Senhas Freeroll",
+  shortName: "Senhas Freeroll",
   tagline: "Senhas e horários de freerolls de poker",
   description: "Encontre senhas e horários de freerolls de GGPoker, ACR, WPT, PokerStars, 888poker, PartyPoker, ChampionPoker, KKPoker, PokerKing, Ignition, YaPoker, BetOnline e Tiger Poker.",
   email: "netaofreeroll@gmail.com",

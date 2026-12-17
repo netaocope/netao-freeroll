@@ -1,4 +1,4 @@
-// Service Worker for PWA - Netão Freeroll
+// Service Worker for PWA - Senhas Freeroll
 const BASE_PATH = self.location.hostname === "senhasfreeroll.com" ? "" : "/netao-freeroll";
 const CACHE_NAME = "freeroll-v3";
 const STATIC_CACHE = "freeroll-static-v3";
@@ -120,7 +120,7 @@ self.addEventListener("fetch", (event) => {
 
 // Web Push (requires VAPID keys on the server)
 self.addEventListener("push", (event) => {
-  let data = { title: "Netão Freeroll", body: "Novo freeroll disponível!" };
+  let data = { title: "Senhas Freeroll", body: "Novo freeroll disponível!" };
   try {
     if (event.data) data = { ...data, ...event.data.json() };
   } catch {

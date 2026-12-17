@@ -23,7 +23,7 @@ describe("local tournament cache", () => {
     );
 
     expect(cached).toMatchObject({
-      tournaments: [{ id: "cached-1", entryType: "password", buyInUsd: null, sourceName: "Netão Freeroll", sourceUrl: "https://netaocope.github.io/netao-freeroll" }],
+      tournaments: [{ id: "cached-1", entryType: "password", buyInUsd: null, sourceName: "Senhas Freeroll", sourceUrl: "https://netaocope.github.io/netao-freeroll" }],
       updatedAt,
       persistenceEnabled: true,
     });

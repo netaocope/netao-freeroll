@@ -3,7 +3,7 @@ export type Lang = "pt" | "en" | "es";
 type Dict = Record<string, string>;
 
 const pt: Dict = {
-  brand: "NETÃO FREEROLL",
+  brand: "SENHAS FREEROLL",
   refresh: "Atualizar agora",
   refreshing: "Buscando...",
   search: "Buscar torneio ou sala...",
@@ -47,7 +47,7 @@ const pt: Dict = {
 };
 
 const en: Dict = {
-  brand: "NETAO FREEROLL",
+  brand: "SENHAS FREEROLL",
   refresh: "Refresh now",
   refreshing: "Loading...",
   search: "Search tournament or room...",
@@ -91,7 +91,7 @@ const en: Dict = {
 };
 
 const es: Dict = {
-  brand: "NETAO FREEROLL",
+  brand: "SENHAS FREEROLL",
   refresh: "Actualizar ahora",
   refreshing: "Buscando...",
   search: "Buscar torneo o sala...",
