@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.vs/
+.env
+data/
+*.user
+*.suo
+.env*
+!.env.example
+node_modules
+dist/
+out/
+
+# Python
+__pycache__/
+*.pyc
