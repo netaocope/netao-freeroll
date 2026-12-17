@@ -166,7 +166,6 @@ export function TournamentsClient({
   const [cacheFallbackUsed, setCacheFallbackUsed] = useState(false);
   const [cacheUpdatedAt, setCacheUpdatedAt] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" | "info"; password?: string } | null>(null);
-  const [telegramCopied, setTelegramCopied] = useState(false);
 
   const showToast = useCallback((message: string, type: "success" | "error" | "info" = "info", password?: string) => {
     setToast({ message, type, password });
@@ -686,31 +685,16 @@ export function TournamentsClient({
             <span>Entre em contato pelo Telegram</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <button
-            type="button"
+          <a
             className="support-action"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText("@netocopenhagen");
-                setTelegramCopied(true);
-                window.setTimeout(() => setTelegramCopied(false), 1500);
-              } catch {
-                const textArea = document.createElement("textarea");
-                textArea.value = "@netocopenhagen";
-                textArea.style.position = "fixed";
-                textArea.style.opacity = "0";
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand("copy");
-                document.body.removeChild(textArea);
-                setTelegramCopied(true);
-                window.setTimeout(() => setTelegramCopied(false), 1500);
-              }
-            }}
+            href="https://kkpoker.club/NetoCope"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir https://kkpoker.club/NetoCope"
           >
-            <span>@netocopenhagen</span>
-            <span aria-hidden="true">{telegramCopied ? "Copiado" : "Copiar"}</span>
-          </button>
+            <span>https://kkpoker.club/NetoCope</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
 
